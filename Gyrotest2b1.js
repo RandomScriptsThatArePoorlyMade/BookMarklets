@@ -40,7 +40,7 @@
             left: "10px",
             padding: "10px",
             background: "black",
-            color: "lime",
+            color: "white",
             fontSize: "13px",
             fontFamily: "monospace",
             zIndex: "2147483647",
@@ -64,15 +64,28 @@
         var permissionButton = document.createElement("button");
         permissionButton.textContent = "ENABLE GYROSCOPE";
 
+        var minimizeButton = document.createElement("button");
+        permissionButton.textContent = "-";
+
         Object.assign(permissionButton.style, {
             padding: "10px",
             margin: "8px 0",
-            background: "lime",
+            background: "white",
             color: "black",
             border: "0",
             fontWeight: "bold"
         });
 
+        Object.assign(minimizeButton.style, {
+            padding: "2px",
+            margin: "4px 0",
+            background: "white",
+            color: "black",
+            border: "0",
+            fontWeight: "normal"
+        });
+
+        document.body.appendChild(minimizeButton);
         panel.appendChild(heading);
         panel.appendChild(permissionButton);
         panel.appendChild(output);
@@ -85,9 +98,9 @@
 
         Object.assign(ball.style, {
             position: "fixed",
-            width: "70px",
-            height: "70px",
-            background: "red",
+            width: "50px",
+            height: "50px",
+            background: "black",
             border: "4px solid white",
             borderRadius: "50%",
             boxSizing: "border-box",
@@ -103,7 +116,7 @@
         var x = window.innerWidth / 2;
         var y = window.innerHeight / 2;
         var radius = 35;
-        var sensitivity = 0.15;
+        var sensitivity = 0.2;
         var received = false;
 
         function draw() {
@@ -232,6 +245,17 @@
         permissionButton.addEventListener(
             "click", window.gyroRequestPermission
         );
+        var i = 0;
+        minimizeButton.addEventListener(
+            "click", () => {
+  if (panel.isConnected) {
+    panel.remove();
+    permissionButton.textContent = "+";
+  } else {
+    document.body.appendChild(panel);
+    permissionButton.textContent = "-";
+  }
+});
 
         log("Tap ENABLE GYROSCOPE to continue.");
 
