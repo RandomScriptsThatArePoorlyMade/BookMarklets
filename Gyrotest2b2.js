@@ -3,6 +3,7 @@
     try {
         var ID = "gyro-ball";
         var STATUS = "gyro-status";
+        var MINI = "gyro-mini";
 
         // Toggle off if already running
         if (document.getElementById(ID)) {
@@ -20,6 +21,8 @@
 
             var oldStatus = document.getElementById(STATUS);
             if (oldStatus) oldStatus.remove();
+            var oldMINI = document.getElementById(MINI);
+            if (oldMINI) oldMINI.remove();
 
             delete window.gyroMove;
             delete window.gyroResize;
@@ -43,7 +46,9 @@
             color: "white",
             fontSize: "13px",
             fontFamily: "monospace",
-            zIndex: "2147483647",
+            border: "2px solid gray",
+            borderRadius: "4px",
+            zIndex: "2147483646",
             pointerEvents: "auto",
             maxWidth: "90%",
             maxHeight: "45vh",
@@ -65,7 +70,8 @@
         permissionButton.textContent = "ENABLE GYROSCOPE";
 
         var minimizeButton = document.createElement("button");
-        permissionButton.textContent = "-";
+        minimizeButton.textContent = "-";
+        minimizeButton.id = MINI;
 
         Object.assign(permissionButton.style, {
             padding: "10px",
@@ -77,15 +83,24 @@
         });
 
         Object.assign(minimizeButton.style, {
-            padding: "2px",
-            margin: "4px 0",
+            position: "fixed",
+            top: "0px",
+            left: "0px",
+            padding: "4px",
+            margin: "4px 4px",
+            zIndex: "2147483647",
             background: "white",
             color: "black",
-            border: "0",
-            fontWeight: "normal"
+            border: "2px solid gray",
+            borderRadius: "6px",
+            fontWeight: "normal",
+            pointerEvents: "auto",
+            maxWidth: "90%",
+            maxHeight: "50%",
+            overflow: "auto"
         });
 
-        document.body.appendChild(minimizeButton);
+        document.documentElement.appendChild(minimizeButton);
         panel.appendChild(heading);
         panel.appendChild(permissionButton);
         panel.appendChild(output);
@@ -101,7 +116,7 @@
             width: "50px",
             height: "50px",
             background: "black",
-            border: "4px solid white",
+            border: "2px solid white",
             borderRadius: "50%",
             boxSizing: "border-box",
             zIndex: "2147483647",
@@ -250,14 +265,14 @@
             "click", () => {
   if (panel.isConnected) {
     panel.remove();
-    permissionButton.textContent = "+";
+    minimizeButton.textContent = "+";
   } else {
     document.body.appendChild(panel);
-    permissionButton.textContent = "-";
+    minimizeButton.textContent = "-";
   }
 });
 
-        log("Tap ENABLE GYROSCOPE to continue.");
+        log("Tap ENABLE GYROSCOPE to continue, if on phone.");
 
     } catch (error) {
         alert("GYROSCOPE ERROR: " + error.message);
